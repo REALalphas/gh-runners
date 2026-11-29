@@ -3,7 +3,7 @@ FROM nixos/nix:2.35.6@sha256:b49cb33f3a7e5cf3933ad8774529de0e3807ec5cf54987aa7cc
 # Keep the signed Cachix release in the store copied into the worker.
 RUN nix-store --realise /nix/store/5r4nmn8plfw8fa11rb4xjcv3fmw6vlgm-cachix-1.11.1-bin
 
-FROM ubuntu:25.10 AS worker
+FROM ubuntu:26.04 AS worker
 
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
